@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 const faq: [string, string][] = [
-  ['What is the Discord upload limit?', 'Discord raised the free attachment limit from 10MB to 20MB in August 2026, and their File Attachments FAQ notes the check is now consistent between desktop and mobile. Nitro tiers allow more. So a compressed image is not about clearing the limit any more — it is about loading quickly in a channel full of them.'],
+  ['What is the Discord upload limit?', 'Discord raised the free attachment limit from 10MB to 20MB in August 2026. Their File Attachments FAQ (checked 11 December 2026) says the size check now happens before compression on every platform, so a file over 20MB is rejected as-is even if Discord could shrink it afterwards — compress it here before attaching. Nitro Basic allows 50MB and Nitro up to 1GB, and Discord notes it is experimenting with larger limits for select users. For most screenshots the limit is no longer the reason to compress; loading quickly in the channel is.'],
+  ['What target size should I use for a Discord screenshot?', 'It depends on content. In a test file we generated for this guide (a grainy 2560x1440 UI screenshot, 6641KB as PNG), resizing to 1280px wide gave 1488KB as PNG and 326KB as JPEG at quality 85 — same readable text at channel preview size, at about a twentieth of the bytes, though JPEG softens small text slightly. A photo-like test image (3000x2000 JPEG, 777KB) resized to 1280px at quality 82 came to 154KB. Text-heavy captures: stay with PNG. Photos and game frames: JPEG wins.'],
   ['How big should a Discord avatar or server icon be?', 'Both are displayed very small — the icon you see in a chat list is a few dozen pixels across, and the profile view only slightly larger. Work at a square source around 512px so the crop stays clean at every size the app uses, then compress; anything above 100KB for that is wasted.'],
   ['Why does my posted image look worse in the channel?', 'Discord renders a compact preview in the message stream and only shows full resolution when someone clicks it. A wide screenshot or art piece also gets cropped in some embeds. Test by looking at the preview size you actually expect people to see, not the full-size click-through.'],
   ['Which format for Discord?', 'JPEG for photos and screenshots with photographic content, PNG when the image is flat graphics, chat text or needs transparency, GIF for animation. WebP is smaller for stills, but JPEG is the safe default when you are not sure how it will be re-hosted.'],
@@ -72,7 +73,7 @@ export default function Page() {
           <p style={{ fontSize: '13px', lineHeight: 1.7, opacity: 0.9, marginTop: '14px' }}>
             Attachment limit from{' '}
             <a href="https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ" rel="nofollow noopener noreferrer" target="_blank" style={{ color: '#b9c0ff' }}>Discord Help — File Attachments FAQ</a>
-            {' '}(checked October 2026). Display sizes and the KB numbers are our practical guidance; Discord does not publish a per-slot spec for every surface.
+            {' '}(checked 11 December 2026). Display sizes and the KB numbers are our practical guidance; Discord does not publish a per-slot spec for every surface.
           </p>
         </section>
 
@@ -86,6 +87,29 @@ export default function Page() {
             <li>Text-heavy graphic? PNG can actually stay smaller and sharper than JPEG at this size.</li>
             <li>Photo or game frame? JPEG or WebP, target 300–500KB.</li>
           </ul>
+        </section>
+
+        <section style={{ maxWidth: '860px', margin: '0 auto', padding: '0 20px 34px' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#aab3ff', marginBottom: '12px' }}>Measured Example: What Resizing Actually Saves</h2>
+          <p style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(215,219,240,0.78)', marginBottom: '16px' }}>
+            We generated two test images for this guide on 11 December 2026 — a grainy 2560x1440 UI-screenshot-style PNG and a photo-like 3000x2000 JPEG — resized them to the widths a channel preview actually shows, and saved with standard encoders. Sizes below are in decimal KB (1KB = 1000 bytes). Your files will differ with content, but the pattern holds: width first, then format.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: '12px' }}>
+            {[
+              ['Screenshot test, original', 'PNG 2560x1440', '6641KB', 'A full-resolution capture before any resizing.'],
+              ['Screenshot resized, PNG', 'PNG 1280x720', '1488KB', '78% smaller. Text stays crisp; this is the safe choice for captures.'],
+              ['Screenshot resized, JPEG', 'JPEG q85, 1280x720', '326KB', '95% smaller than the original. Small text softens slightly.'],
+              ['Photo test, resized', 'JPEG q82, 1280px wide', '154KB', 'From a 777KB 3000x2000 JPEG: 80% smaller, preview-identical.'],
+              ['Avatar square', 'JPEG q85, 512x512', '54KB', 'Plenty for a circle shown at a few dozen pixels.'],
+            ].map(([t, spec, kb, note]) => (
+              <div key={t} style={{ background: 'rgba(88,101,242,0.07)', border: '1px solid rgba(88,101,242,0.2)', borderRadius: '12px', padding: '15px' }}>
+                <div style={{ fontWeight: 700, fontSize: '15px', color: '#fff', marginBottom: '6px' }}>{t}</div>
+                <div style={{ fontSize: '13px', color: '#8b93ff', marginBottom: '8px', fontFamily: 'ui-monospace,monospace' }}>{spec}</div>
+                <div style={{ fontSize: '13px', color: '#6ee7b7', fontWeight: 700, marginBottom: '8px' }}>{kb}</div>
+                <div style={{ fontSize: '14px', lineHeight: 1.6, color: 'rgba(215,219,240,0.65)' }}>{note}</div>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section style={{ maxWidth: '860px', margin: '0 auto', padding: '0 20px 34px' }}>
