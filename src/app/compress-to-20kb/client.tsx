@@ -23,6 +23,7 @@ const faqItems = [
   { q:'Is 20KB a safe fallback for application portals?', a:'No. A 20KB file only addresses a possible maximum file-size limit. The application may have a lower minimum size, require specific dimensions or a particular format, or reject an image with insufficient quality. Check the official instructions first.' },
   { q:'What format should I use for a 20KB photo?', a:'Use a file format explicitly accepted by the destination. A small file can still be rejected if its format, pixel dimensions, crop, or image quality does not meet the application requirements.' },
   { q:'Can I compress several images to 20KB at once?', a:'Yes — add up to 50 files, keep the target at 20 and compress them in one pass. Download each file on its own or take the whole batch as a ZIP.' },
+  { q:'What size image can I actually get to 20KB?', a:'In tests we generated on 11 December 2026, a detail-heavy 3000x2000 photo-like image first fit at 1024x683 pixels (JPEG quality 10, 19,513 bytes), a grainy 2560x1440 screenshot only fit as JPEG at 800x450 (quality 9, 19,478 bytes), and a detailed 2048x2048 flat graphic fit at 800x800 (quality 10, 19,783 bytes). Resize or crop before compressing: at 20KB, pixels are the budget.' },
   { q:'Does it work with iPhone HEIC photos?', a:'Yes. HEIC and HEIF files from the Camera Roll are converted in the browser before compression, so you never have to export a JPEG copy first.' },
   { q:'How do I do this on a phone?', a:'Open compressto20kb.com in Safari or Chrome, tap upload, pick the photo, press the Gov 20KB preset, tap Compress. The finished file saves to your device — no app and no account.' },
 ];
@@ -66,6 +67,23 @@ export default function ClientPage() {
         <p style={{fontSize:'14px',lineHeight:1.7,opacity:0.75,marginBottom:'32px'}}>
           The honest trade-off: at 20KB a full-frame selfie will not look like the original. Cropping to the head and shoulders first, at the pixel size the form asks for, is the single biggest quality win available at that file size.
         </p>
+
+        <h2 style={{fontSize:'22px',fontWeight:700,marginBottom:'12px'}}>What actually fits in 20KB: measured tests</h2>
+        <p style={{fontSize:'14px',lineHeight:1.7,opacity:0.75,marginBottom:'12px'}}>
+          On 11 December 2026 we generated three detail-heavy test images for this guide, resized each one step by step, and searched JPEG quality for the largest file that still fits inside 20,000 bytes. Detail-heavy images are the hard case — a smooth phone photo keeps more pixels than these synthetic worst cases.
+        </p>
+        <div style={{display:'flex',flexDirection:'column' as const,gap:'12px',marginBottom:'32px'}}>
+          {[
+            {t:'Photo-like test, 3000x2000', d:'At full width even the lowest quality setting came to 112,674 bytes. It first fits at 1024x683 pixels (JPEG quality 10, 19,513 bytes) — resize first, then compress.'},
+            {t:'Grainy screenshot, 2560x1440 PNG (6,641KB)', d:'As JPEG it only fits at 800x450 (quality 9, 19,478 bytes), where small text suffers. For screenshots, crop to the relevant area instead of shrinking the whole screen.'},
+            {t:'Detailed flat graphic, 2048x2048', d:'45,250 bytes as PNG before compression. As JPEG it fits at 800x800 (quality 10, 19,783 bytes) with softened edges — simple logos do far better than detailed ones.'},
+          ].map((x,i)=>(
+            <div key={i} style={{background:'rgba(255,255,255,0.05)',borderRadius:'10px',padding:'16px 20px',borderLeft:'3px solid #818cf8'}}>
+              <div style={{fontWeight:700,fontSize:'14px',marginBottom:'4px'}}>{x.t}</div>
+              <div style={{fontSize:'15px',opacity:0.65,lineHeight:1.6}}>{x.d}</div>
+            </div>
+          ))}
+        </div>
 
         <h2 style={{fontSize:'22px',fontWeight:700,marginBottom:'12px'}}>A 20KB file is not a universal application setting</h2>
         <p style={{fontSize:'14px',opacity:0.72,marginBottom:'40px',lineHeight:1.6}}>

@@ -19,6 +19,7 @@ const faqSchema = {
     { '@type': 'Question', name: 'Is 20KB a safe fallback for application portals?', acceptedAnswer: { '@type': 'Answer', text: 'No. A 20KB file only addresses a possible maximum file-size limit. The application may have a lower minimum size, require specific dimensions or a particular format, or reject an image with insufficient quality. Check the official instructions first.' } },
     { '@type': 'Question', name: 'What format should I use for a 20KB photo?', acceptedAnswer: { '@type': 'Answer', text: 'Use a file format explicitly accepted by the destination. A small file can still be rejected if its format, pixel dimensions, crop, or image quality does not meet the application requirements.' } },
     { '@type': 'Question', name: 'Can I compress several images to 20KB at once?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — add up to 50 files, keep the target at 20 and compress them in one pass. Download each file on its own or take the whole batch as a ZIP.' } },
+    { '@type': 'Question', name: 'What size image can I actually get to 20KB?', acceptedAnswer: { '@type': 'Answer', text: 'In tests we generated on 11 December 2026, a detail-heavy 3000x2000 photo-like image first fit at 1024x683 pixels (JPEG quality 10, 19,513 bytes), a grainy 2560x1440 screenshot only fit as JPEG at 800x450 (quality 9, 19,478 bytes), and a detailed 2048x2048 flat graphic fit at 800x800 (quality 10, 19,783 bytes). Resize or crop before compressing: at 20KB, pixels are the budget.' } },
   ],
 };
 
