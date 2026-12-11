@@ -35,7 +35,7 @@ const FAQ_SCHEMA = {
 
 export const metadata = {
   title: 'Free Image Compressor — No Upload, Any KB Target',
-  description: 'Compress JPG, PNG, WebP or HEIC to any target size — 20KB, 50KB, 100KB and more. Runs entirely in your browser: photos are never uploaded to a server. Free, no signup.',
+  description: 'Compress JPG, PNG, WebP or HEIC to any target size — 20KB, 50KB, 100KB and more. Runs entirely in your browser: photos are never uploaded. Free, no signup.',
   alternates: { canonical: 'https://www.compressto20kb.com' },
 };
 
@@ -197,6 +197,7 @@ export default function Page() {
               ['/compress-for-zoom','📹 Zoom','Profile & backgrounds'],
               ['/compress-for-ebay','📦 eBay','Listing photos'],
               ['/compress-for-twitter','🐦 Twitter/X','Under 5MB limit'],
+              ['/compress-for-discord','🎮 Discord','Avatars, banners, uploads'],
               ['/compress-passport-photo-usa','🚹 Passport','US passport & visa'],
               ['/compress-for-amazon','📦 Amazon','Seller product images'],
             ].map(([href, label, desc]) => (
